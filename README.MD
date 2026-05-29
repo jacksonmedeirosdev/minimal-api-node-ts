@@ -1,81 +1,191 @@
-<div align="center">
+# 🏎️ Formula 1 API - Fastify
 
-  <img src="./.github/assets/blue-saiyan-bg.png" alt="Logo" height="200">
-  <h1 align="center"><strong>NODE BOILERPLATE - BLUE EDITION</strong></h1>
-  <p align="center">
-	  Don't start a new Node project from zero!<br> Use this simple <b>Nodejs</b> boilerplate with pre-configured <b>Typescript</b> in a modern way.
-  </p>
+Uma Minimal API simples desenvolvida com **Node.js**, **TypeScript** e o framework **Fastify**, simulando informações de equipes e pilotos da Fórmula 1.
 
-</div>
+O projeto possui endpoints para listar equipes, pilotos e buscar pilotos por ID, retornando os dados em formato JSON.
 
-<br />
+---
 
-  <!-- Badges -->
-<div align="center">
-  
-  [![TypeScript version][ts-badge]][typescript-5-4]
-  [![Node.js version][nodejs-badge]][nodejs]
+# 🚀 Tecnologias utilizadas
 
-</div>
+* Node.js
+* TypeScript
+* Fastify
+* @fastify/cors
 
-# 🚀 Technologies
+---
 
-This code source was developed with the following items:
+# 📁 Estrutura da API
 
-### 📦 Dependencies
+A API possui:
 
-- [typescript][typescript-npm] - Superset for application scale JavaScript development
-- [tsx][tsx-npm] - TypeScript Execute (tsx): Enable Node.js to run TypeScript
-- [tsup][tsup-npm] - Bundle your TypeScript library with no config, powered by esbuild
-- [@types/node][@types/node-npm] - type definitions for node
+* Listagem de equipes de Fórmula 1
+* Listagem de pilotos
+* Busca de piloto por ID
+* Suporte a CORS
+* Respostas em JSON
 
-### 📄 Files
+---
 
-- `.gitignore` - Ignore folders like node_modules
-- `.env` - Enviroment variables
-- `tsconfig.json` - Typescript configure Options
+# 📌 Endpoints
 
-### ⚡ Scripts
+## 🔹 Listar equipes
 
-- `npm run dist`: Compiles TypeScript files to JavaScript in the dist directory.
-- `npm run start:dev`: Runs the server in development mode with environment variables loaded from the .env file.
-- `npm run start:watch`: Runs the server in development mode with support for automatic reload on file changes.
-- `npm run start:dist`: Compiles the project and runs the compiled version from the dist directory.
-
-# 👨‍💻 How To Use
-
-click in **[Use this template]** OR
-
-To clone and run this application, you'll need [Git](https://git-scm.com), [Node.js v20+](https://nodejs.org/en/) + [NPM v10+](https://nodejs.org/en/) installed on your computer. From your command line:
-
-```bash
-# Clone this repository
-$ git clone https://github.com/felipeAguiarCode/node-blue-boilerplate
-
-# Go into the repository
-$ cd node-blue-boilerplate
-
-# Install dependencies
-$ npm install
+```http
+GET /teams
 ```
 
-## Author
+### Exemplo de resposta
 
-| [<img src="https://avatars3.githubusercontent.com/u/37452836?s=96&v=4"><br><sub>Felipe Aguiar</sub>](https://github.com/felipeAguiarCode) |
-| :---------------------------------------------------------------------------------------------------------------------------------------: |
-|                                            [Linkedin](www.linkedin.com/in/felipe-aguiar-exe/)                                             |
+```json
+{
+  "teams": [
+    {
+      "id": 1,
+      "name": "Ferrari",
+      "location": "Itália"
+    }
+  ]
+}
+```
 
-# Credits
+---
 
-icons by [Pino Lamanna][dribble-icon]
+## 🔹 Listar pilotos
 
-[typescript]: https://www.typescriptlang.org/
-[typescript-5-4]: https://www.typescriptlang.org/
-[ts-badge]: https://img.shields.io/badge/TypeScript-5.4-blue.svg
-[nodejs-badge]: https://img.shields.io/badge/Node.js->=%2020.00-blue.svg
-[nodejs]: https://nodejs.org/
-[dribble-icon]: https://dribbble.com/Schakalwal
-[typescript-npm]: https://www.npmjs.com/package/typescript
-[tsx-npm]: https://www.npmjs.com/package/tsx
-[tsup-npm]: https://www.npmjs.com/package/tsup
-[@types/node-npm]: https://www.npmjs.com/package/@types/node
+```http
+GET /drivers
+```
+
+### Exemplo de resposta
+
+```json
+{
+  "drivers": [
+    {
+      "id": 1,
+      "name": "Charles Leclerc",
+      "team": "Ferrari"
+    }
+  ]
+}
+```
+
+---
+
+## 🔹 Buscar piloto por ID
+
+```http
+GET /drivers/:id
+```
+
+### Exemplo
+
+```http
+GET /drivers/1
+```
+
+### Resposta
+
+```json
+{
+  "driver": {
+    "id": 1,
+    "name": "Charles Leclerc",
+    "team": "Ferrari"
+  }
+}
+```
+
+### Caso o piloto não exista
+
+```json
+{
+  "message": "Piloto não encontrado"
+}
+```
+
+---
+
+# ▶️ Como executar o projeto
+
+Clone o repositório:
+
+```bash
+git clone https://github.com/jacksonmedeirosdev/minimal-api-node-ts.git
+```
+
+Entre na pasta do projeto:
+
+```bash
+cd minimal-api-node-ts
+```
+
+Instale as dependências:
+
+```bash
+npm install
+```
+
+Execute o projeto:
+
+```bash
+npm run dev
+```
+
+O servidor será iniciado em:
+
+```bash
+http://localhost:3333
+```
+
+---
+
+# 📚 Objetivo do projeto
+
+Este projeto foi criado com o objetivo de praticar:
+
+* Criação de APIs REST
+* Estruturação de rotas
+* TypeScript no backend
+* Utilização do Fastify
+* Retorno de dados em JSON
+* Manipulação de parâmetros na URL
+
+
+
+---
+
+# 🔥 Próximos passos
+
+* Separar as rotas em arquivos específicos
+* Organizar o projeto em camadas:
+
+  * Controllers
+  * Services
+  * Repositories
+* Implementar banco de dados
+* Adicionar validações
+* Criar tratamento global de erros
+* Utilizar variáveis de ambiente
+* Implementar testes automatizados
+* Adicionar documentação com Swagger
+
+---
+
+# 📈 Evolução do projeto
+
+A proposta inicial deste projeto foi desenvolver uma Minimal API simples para praticar os fundamentos do Fastify e TypeScript.
+
+Nas próximas versões, a aplicação será evoluída seguindo padrões mais utilizados no mercado, com foco em:
+
+* Escalabilidade
+* Organização de código
+* Boas práticas de arquitetura
+* Manutenibilidade
+* Separação de responsabilidades
+---
+
+# 👨‍💻 Autor
+
+Desenvolvido por Jackson Medeiros.
